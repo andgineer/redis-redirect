@@ -6,7 +6,8 @@
 |----------------------------------------- | -------: | -------: | ------: | --------: |
 | src/redis\_redirect/aioredis\_wrapper.py |       51 |        5 |     90% |40, 53, 94-95, 99 |
 | src/redis\_redirect/redis\_wrapper.py    |       48 |        4 |     92% |37, 50, 86-87 |
-| **TOTAL**                                |   **99** |    **9** | **91%** |           |
+| src/redis\_redirect/version.py           |       38 |        0 |    100% |           |
+| **TOTAL**                                |  **137** |    **9** | **93%** |           |
 
 
 ## Setup coverage badge

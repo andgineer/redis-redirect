@@ -1,13 +1,4 @@
-import sys
-from pathlib import Path
-
 import setuptools
-
-# Add src to path so we can import redis_redirect
-src_path = Path(__file__).parent / "src"
-sys.path.insert(0, str(src_path))
-
-from redis_redirect import version  # noqa: E402
 
 with open("README.md") as fh:
     long_description = fh.read()
@@ -17,7 +8,6 @@ with open("requirements.in") as f:
 
 setuptools.setup(
     name="redis-redirect",
-    version=version.VERSION,
     author="Andrey Sorokin",
     author_email="andrey@sorokin.engineer",
     description="(aio)REDIS wrapper to deal with cluster redirect exceptions (`MOVED`).",

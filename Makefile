@@ -1,20 +1,18 @@
 #!make
 
-VERSION := $(shell cat src/redis_redirect/version.py | cut -d= -f2 | sed 's/\"//g; s/ //')
-export VERSION
 unexport CONDA_PREFIX  # if conda is installed, it will mess with the virtual env
 
 version:
-	echo ${VERSION}
+	@python -c "from redis_redirect.version import VERSION; print(VERSION)"
 
 ver-bug:
-	bash ./scripts/verup.sh bug
+	python scripts/release.py bug
 
 ver-feature:
-	bash ./scripts/verup.sh feature
+	python scripts/release.py feature
 
 ver-release:
-	bash ./scripts/verup.sh release
+	python scripts/release.py release
 
 reqs:
 	pre-commit autoupdate

@@ -67,11 +67,17 @@ source ./activate.sh && make reqs
 # Build package
 source ./activate.sh && pip install -e .
 
-# Version management
-source ./activate.sh && make ver-bug      # Bump patch version
-source ./activate.sh && make ver-feature  # Bump minor version
-source ./activate.sh && make ver-release  # Bump major version
+# Release: tag the current pushed commit
+source ./activate.sh && make ver-bug      # Next patch version
+source ./activate.sh && make ver-feature  # Next minor version
+source ./activate.sh && make ver-release  # Next major version
 ```
+
+The Git tag `vX.Y.Z` is the version; no committed file holds it. `make ver-*` tags the current
+pushed commit and pushes only the tag (`python scripts/release.py bug --dry-run` previews it).
+The publish workflow looks up the `ci.yml` run of that exact commit on the default branch, waits for it
+if needed, and publishes only if it passed. After a failed or cancelled run, rerun it, then the
+failed publish job. Any other commit builds as `<last release>+g<hash>`, which PyPI refuses.
 
 ## Testing Strategy
 
